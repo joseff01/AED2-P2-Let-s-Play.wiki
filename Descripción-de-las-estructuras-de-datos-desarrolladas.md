@@ -19,7 +19,24 @@ El deconstructor de la lista llama el método _clear_ de esta, este método vac�
 ## Ejemplos de uso
 
 ### Genetic Algorithm
-Aquí se puede explicar que se usan en el algoritmo genético para los genes
+En la clase GeneticAlgorithm se guarda como un atributo "List<int>" para guardar en cada objeto GeneticIndividual de cada generación la lista de sus genes. Similarmente se guarda en un atributo "List<GeneticIndividual>" de la clase GeneticPopulation para guardar la lista de todos los individuos. En los algoritmos de selección, crossover y mutación se realizan múltiples copias de las lista, así como reemplazo de valores en las listas de genes para realizar. A continuación se presenta un abstracto del algoritmo de crossover donde se copian y reemplazan datos con frecuencia:
+```c++
+
+        List<int> geneListParent1 = geneticPopulation.getIndividualsList()[i].getGeneList();
+        List<int> geneListParent2 = geneticPopulation.getIndividualsList()[i+1].getGeneList();
+        //Random point using the distribution and the mt engine
+        int crossoverPoint = dist(mt);
+        //loop to exchange genes
+        for (int j = 0; j < crossoverPoint; j++){
+            List<int> geneListParent1Copy = geneListParent1;
+            geneListParent1.replace(j, geneListParent2[j]);
+            geneListParent2.replace(j, geneListParent1Copy[j]);
+        }
+        //creating a pair of empty individuals to store the gene lists
+        GeneticIndividual crossedChild1 = GeneticIndividual(genepoolSize);
+        GeneticIndividual crossedChild2 = GeneticIndividual(genepoolSize);
+
+```
 
 ### GenerativeImg
 GenerativeImg es la clase encargada de recibir la imagen que se le ingresa en la aplicación del algoritmo genético, partirla en trozos y luego ensamblarla en el orden que se indique para mostrar los resultados obtenidos por el algoritmo genético. Esta tiene un atributo `List<QImage> chunks` que se encarga de guardar los segmentos de la imagen y luego se utiliza para reensamblarlos en el método `getFrankenImg(List<int> orderList)`. A continuación se muestra el fragmento de código principal de este método donde se reensambla una imágen cuyo orden de segmentos es definida por otra lista enlazada (de ints) llamada orderList:
