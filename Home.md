@@ -5,7 +5,7 @@
 Let's Play! Es un proyecto que consta de 2 subproyectos principales. El primero es realizar un juego que es una mezcla entre pool y futbolín, se llama BPGame. El segundo es una aplicación a la que uno le puede ingresar una imagen, esta la parte en pedazos y luego la aproxima a través de algoritmos genéticos.
 
 
-## Características del Gentic Puzzle
+## Características del Genetic Puzzle
 
 
 ## Características de BPGame
