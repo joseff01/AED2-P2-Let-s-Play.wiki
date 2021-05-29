@@ -18,7 +18,7 @@ El lenguaje que se utiliza para desarrollar el proyecto es C++ junto con las bib
 
 * Qt 
 * nlohmann/json.hpp
-* JOSE META LA LIBRERÍA QUE USÓ PARA XML PLS
+* leethomason/tinyxml2
 
 
 
