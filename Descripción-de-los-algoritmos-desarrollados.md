@@ -24,12 +24,17 @@ Esta clase se enfoca en en realizar la creacion de las ranas en el juego. Este a
 
 ## GeneticAlgorithm
 
-Esta clase encargada de llevar a cabo el algoritmo genético, el método principal donde lo lleva a cabo es MÉTODO
+GeneticAlgorithm es el objeto principal encargado de realizar, por medio de un algoritmo genético, la reconstrucción de una secuencia de números enteros, las cuales representan los chuncks de la imagen dada en el cliente. Este algoritmo utiliza 2 otros objetos para llevar a cabo sus funciones: GeneticIndividual y GeneticPopulation.
 
-### MÉTODO
+1. **GeneticIndividual:** Representa un individuo de la generación/población genética. Este guarda una lista de enteros que representa sus genes y el fitness de este.
+2. **GeneticPopulation:** Representa a la población genética, por lo que guarda una lista de todos los individuos.
 
-Funciona de equis manera y este es el ejemplo de cómo se utiliza:
+Con ayuda de estas dos clases, se lleva a cabo un loop que ejecuta tres funciones específicas en la población/generación actual, las cuales son:
 
+1. **Selección:** Aquí se lleva a cabo la selección de padres de la población para generar la próxima generación. El algoritmo de selección utiliza el método de _Fitness proportionate selection (FPS)_ para encontrar los padres. La probabilidad de que se escoja un padre es calculado dividiendo el fitness del padre entre la sumatoria de todos los fitness de cada individuo.
 
+2. **Crossover:** Con los padres ya escogidos, se realiza un crossover entre padres en puntos al azar, tal que todos los genes antes de ese punto se intercambien entre padres.
 
+3. **Mutation:** Luego de obtener los hijos, se realiza el proceso de mutación, pasando por cada gen de cada individuo donde cada 5% de las veces se reemplaza un gen por otro generado completamente al azar.
 
+Una vez terminado todas las 3 funciones, se llama una función de verificación para determinar si algún individuo es el deseado. Seguido de esto se pasa toda la generación guardada en GeneticPopulation en un archivo tipo XML usando la librería tinyxml2.
