@@ -32,14 +32,13 @@ En la clase GeneticAlgorithm se guarda como un atributo "List<int>" para guardar
             geneListParent1.replace(j, geneListParent2[j]);
             geneListParent2.replace(j, geneListParent1Copy[j]);
         }
-        //creating a pair of empty individuals to store the gene lists
-        GeneticIndividual crossedChild1 = GeneticIndividual(genepoolSize);
-        GeneticIndividual crossedChild2 = GeneticIndividual(genepoolSize);
 
 ```
 
 ### GenerativeImg
 GenerativeImg es la clase encargada de recibir la imagen que se le ingresa en la aplicación del algoritmo genético, partirla en trozos y luego ensamblarla en el orden que se indique para mostrar los resultados obtenidos por el algoritmo genético. Esta tiene un atributo `List<QImage> chunks` que se encarga de guardar los segmentos de la imagen y luego se utiliza para reensamblarlos en el método `getFrankenImg(List<int> orderList)`. A continuación se muestra el fragmento de código principal de este método donde se reensambla una imágen cuyo orden de segmentos es definida por otra lista enlazada (de ints) llamada orderList:
+
+```c++
 
     int i = 0;
     for (int rowChunk = 0; rowChunk < rows / blockSizeR; rowChunk++)
@@ -56,5 +55,6 @@ GenerativeImg es la clase encargada de recibir la imagen que se le ingresa en la
     }
     return frankenstein;
 
+```
 ### AstarAlgorithm
 En la clase responsable del algoritmo de pathfinding A* se encuentra un atributo `List<ANode> nodes` (donde ANode es un struct definido dentro de la misma clase que represena a un tile en el grid utilizado para el algoritmo). Esta lista se usa a través de la clase para poder no solo darle un índice a cada nodo, sino iterar a través de estos y accesarlos y realizar operaciones sin tener que preocuparse por el manejo de memoria en un heap o errores que pueden llegar a ser sumamente difíciles de encontrar al manejar un array puro de C.
